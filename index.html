@@ -14,10 +14,15 @@
             margin: 0;
             min-height: 100vh;
             display: flex;
-            justify-content: center;  /* по горизонтали — центр */
-            align-items: center;      /* по вертикали — центр */
-            transform: translateY(-10vh); /* сдвигаем чуть выше */
-            overflow: hidden;         /* чтобы не появлялся скролл от анимации */
+            justify-content: center;
+            align-items: center;
+            transform: translateY(-10vh);
+            overflow: hidden;
+        }
+
+        .hero {
+            position: relative;
+            animation: dropIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
         }
 
         h1 {
@@ -25,22 +30,30 @@
             font-weight: bold;
             font-size: 120px;
             letter-spacing: -1px;
-            animation: dropIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+            margin: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hedgehog {
+            position: absolute;
+            right: -30px;
+            bottom: -40px;
+            width: 110px;
+            z-index: 2;
+            pointer-events: none;
         }
 
         @keyframes dropIn {
-            from {
-                opacity: 0;
-                transform: translateY(-35vh);  /* стартуем выше конечной точки */
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);      /* конечная позиция */
-            }
+            from { opacity: 0; transform: translateY(-35vh); }
+            to   { opacity: 1; transform: translateY(0); }
         }
     </style>
 </head>
 <body>
-    <h1>Qez Project</h1>
+    <div class="hero">
+        <h1>Qez Project</h1>
+        <img src="assets/img/Logo-v3-transparent.png" alt="" class="hedgehog">
+    </div>
 </body>
 </html>
