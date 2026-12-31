@@ -17,13 +17,26 @@
             justify-content: center;  /* по горизонтали — центр */
             align-items: center;      /* по вертикали — центр */
             transform: translateY(-10vh); /* сдвигаем чуть выше */
+            overflow: hidden;         /* чтобы не появлялся скролл от анимации */
         }
 
         h1 {
-            font-family: 'Switzer', sans-serif; /* наш шрифт */
-            font-weight: bold;   /* жирный шрифт */
+            font-family: 'Switzer', sans-serif;
+            font-weight: bold;
             font-size: 120px;
-            letter-spacing: -1px; /* чуть сближенные буквы — современнее */
+            letter-spacing: -1px;
+            animation: dropIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        @keyframes dropIn {
+            from {
+                opacity: 0;
+                transform: translateY(-35vh);  /* стартуем выше конечной точки */
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);      /* конечная позиция */
+            }
         }
     </style>
 </head>
